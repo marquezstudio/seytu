@@ -517,6 +517,84 @@ a {
   background: #e9d5ff;
 }
 
+/* Guías Oficiales de Producto SEYTÚ */
+.guides-strip {
+  margin-top: 36px;
+  background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+  border: 1px solid #dfc5f7;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.guides-strip-head {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.guides-strip-head h3 {
+  font-size: 1.3rem;
+  color: var(--blu-deep);
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.guides-strip-head p {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.guides-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.guide-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.guide-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.guide-flag {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--blu-soft);
+  color: var(--omni-purple);
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.guide-card h4 {
+  font-size: 1.08rem;
+  color: var(--blu-deep);
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.guide-card p {
+  font-size: 0.89rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
 /* Cross-Link Banners (Depósito Blu & Meraki Studio) */
 .partner-banners-section {
   padding: 24px 0 64px;
@@ -528,16 +606,86 @@ a {
   gap: 24px;
 }
 
+.depositoblu-banner,
+.meraki-banner {
+  border-radius: 24px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(260px, 38%) 1fr;
+  align-items: stretch;
+  box-shadow: var(--shadow-md);
+}
+
 .depositoblu-banner {
   background: linear-gradient(135deg, #eaf6ff 0%, #dceeff 100%);
   border: 1px solid #bdddf7;
-  border-radius: 22px;
-  padding: 36px 40px;
+}
+
+.meraki-banner {
+  background: linear-gradient(135deg, #f3efe9 0%, #e7e1d8 100%);
+  border: 1px solid #cfc7bc;
+}
+
+.partner-media {
+  position: relative;
+  min-height: 280px;
+  background: #e9f2fc;
+  overflow: hidden;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 28px;
-  box-shadow: var(--shadow-sm);
+  justify-content: center;
+}
+
+.partner-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.partner-media.partner-logo-wrap {
+  background: #fffdfb;
+  padding: 28px;
+  border-right: 1px solid #dfd7cc;
+}
+
+.partner-media.partner-logo-wrap img {
+  object-fit: contain;
+  max-width: 240px;
+  max-height: 220px;
+  width: auto;
+  height: auto;
+}
+
+.partner-media-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #071e3d;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(7, 30, 61, 0.14);
+}
+
+.depositoblu-banner-content,
+.meraki-banner-content {
+  padding: 36px 42px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.partner-banner-actions {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .depositoblu-pill {
@@ -550,37 +698,18 @@ a {
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  margin-bottom: 10px;
 }
 
 .depositoblu-banner h3 {
   font-size: clamp(1.45rem, 2.5vw, 1.95rem);
   color: #071e3d;
   font-weight: 800;
-  margin-bottom: 8px;
   line-height: 1.22;
 }
 
 .depositoblu-banner p {
   color: #3a506b;
   font-size: 0.97rem;
-}
-
-.meraki-banner {
-  background: linear-gradient(135deg, #efece6 0%, #e6e1da 100%);
-  border: 1px solid #cfc7bc;
-  border-radius: 22px;
-  padding: 36px 40px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 28px;
-  box-shadow: var(--shadow-sm);
-}
-
-.meraki-banner-content,
-.depositoblu-banner-content {
-  max-width: 650px;
 }
 
 .meraki-pill {
@@ -630,6 +759,25 @@ a {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+}
+
+.affiliation-media {
+  width: 100%;
+  max-width: 520px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #e6d7f5;
+  background: #f9f6fc;
+  margin-bottom: 22px;
+  box-shadow: 0 10px 24px rgba(79, 29, 105, 0.08);
+}
+
+.affiliation-media img {
+  width: 100%;
+  max-height: 260px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
 }
 
 .affiliation-box .section-kicker {
@@ -941,11 +1089,33 @@ a {
     grid-template-columns: 1fr;
   }
 
+  .guides-strip {
+    padding: 20px 16px;
+  }
+
+  .guides-grid {
+    grid-template-columns: 1fr;
+  }
+
   .meraki-banner,
   .depositoblu-banner {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 28px 24px;
+    grid-template-columns: 1fr;
+  }
+
+  .partner-media {
+    min-height: 220px;
+    max-height: 280px;
+  }
+
+  .partner-media.partner-logo-wrap {
+    border-right: none;
+    border-bottom: 1px solid #dfd7cc;
+    min-height: 190px;
+  }
+
+  .depositoblu-banner-content,
+  .meraki-banner-content {
+    padding: 26px 22px;
   }
 }
 
@@ -990,21 +1160,21 @@ a {
   <nav class="main-nav" aria-label="Navegación principal">
     <a href="#inicio">Inicio</a>
     <a href="#catalogo-seytu">Catálogo SEYTÚ</a>
-    <a href="https://josuepm.github.io/depositoblu/" target="_blank" rel="noopener noreferrer">Nutrición Omnilife</a>
+    <a href="https://marquezstudio.github.io/depositoblu/" target="_blank" rel="noopener noreferrer">Nutrición Omnilife</a>
     <a href="#afiliacion">Afiliación</a>
     <a href="#programas-digitales">Academia & Cursos</a>
-    <a href="https://josuepm.github.io/meraki/" target="_blank" rel="noopener noreferrer">Meraki Studio</a>
+    <a href="https://marquezstudio.github.io/meraki/" target="_blank" rel="noopener noreferrer">Meraki Studio</a>
     <a href="#contacto">Contacto</a>
   </nav>
 
   <div class="header-actions">
-    <a href="tel:6562501282" class="btn btn-call" aria-label="Llamar al 656 250 1282">
+    <a href="tel:6568204699" class="btn btn-call" aria-label="Llamar al 656 820 4699">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
       </svg>
-      656 250 1282
+      656 820 4699
     </a>
-    <a href="https://wa.me/526562501282?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20productos%20SEYT%C3%9A." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+    <a href="https://wa.me/526568204699?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20productos%20SEYT%C3%9A." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M12.03 2c-5.51 0-9.97 4.46-9.97 9.97 0 1.76.46 3.48 1.33 4.99L2 22l5.18-1.36a9.93 9.93 0 0 0 4.85 1.26h.01c5.51 0 9.97-4.46 9.97-9.97 0-2.66-1.04-5.16-2.92-7.05A9.9 9.9 0 0 0 12.03 2zm5.8 14.17c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.83-.12-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.18-4.96-4.38-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.14.12.31.02.5-.1.2-.15.32-.3.5-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/>
       </svg>
@@ -1059,6 +1229,35 @@ a {
     </div>
 
     <div class="products-grid" id="seytu-grid"></div>
+
+    <div class="guides-strip">
+      <div class="guides-strip-head">
+        <h3>Guías Oficiales de Producto SEYTÚ</h3>
+        <p>Consulta fichas técnicas, ingredientes, tonos y presentaciones oficiales actualizadas para México y Estados Unidos.</p>
+      </div>
+      <div class="guides-grid">
+        <article class="guide-card">
+          <div>
+            <span class="guide-flag">México</span>
+            <h4>Guía Oficial SEYTÚ México</h4>
+            <p>Explora el catálogo oficial para México con información de cada producto cosmético, cuidado facial y capilar.</p>
+          </div>
+          <a href="https://guia-seytu.omnilife.com/mexico" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Abrir Guía México ➔
+          </a>
+        </article>
+        <article class="guide-card">
+          <div>
+            <span class="guide-flag">Estados Unidos</span>
+            <h4>Guía Oficial SEYTÚ USA</h4>
+            <p>Consulta las líneas, tonos y descripciones oficiales de SEYTÚ disponibles para Estados Unidos.</p>
+          </div>
+          <a href="https://guia-seytu.omnilife.com/usa" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Abrir Guía USA ➔
+          </a>
+        </article>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1067,30 +1266,42 @@ a {
   <div class="container partner-banners-stack">
     <!-- Banner Depósito Blu -->
     <div class="depositoblu-banner">
+      <div class="partner-media">
+        <span class="partner-media-badge">Nutrición Omnilife</span>
+        <img src="https://i.pinimg.com/originals/b2/b2/e8/b2b2e82add8be604ebd3fc66e6b94971.jpg" alt="Suplementos Omnilife en Depósito Blu" loading="lazy">
+      </div>
       <div class="depositoblu-banner-content">
-        <span class="depositoblu-pill">Línea Nutricional Omnilife & Tienda en Ciudad Juárez</span>
+        <span class="depositoblu-pill">Línea Nutricional Omnilife &amp; Tienda en Ciudad Juárez</span>
         <h3>Nutrición Integral en Depósito Blu</h3>
         <p>
           Potencia tu belleza desde el interior con el catálogo completo de suplementos nutricionales Omnilife: Omniplus, Magnus, Power Maker, Fiber'n Plus, Cafezzino y más. Visítanos en Av. Vicente Guerrero 308 o pide en línea.
         </p>
+        <div class="partner-banner-actions">
+          <a href="https://marquezstudio.github.io/depositoblu/" target="_blank" rel="noopener noreferrer" class="btn btn-depositoblu">
+            Ir a Depósito Blu ➔
+          </a>
+        </div>
       </div>
-      <a href="https://josuepm.github.io/depositoblu/" target="_blank" rel="noopener noreferrer" class="btn btn-depositoblu">
-        Ir a Depósito Blu ➔
-      </a>
     </div>
 
     <!-- Banner Meraki Studio -->
     <div class="meraki-banner">
+      <div class="partner-media partner-logo-wrap">
+        <span class="partner-media-badge">Salón &amp; Spa</span>
+        <img src="https://i.ibb.co/Hv73Kcm/meraki-logo.webp" alt="Logo Meraki Studio" loading="lazy">
+      </div>
       <div class="meraki-banner-content">
-        <span class="meraki-pill">Salón de Belleza & Spa en Ciudad Juárez</span>
+        <span class="meraki-pill">Salón de Belleza &amp; Spa en Ciudad Juárez</span>
         <h3>Consiéntete en Meraki Studio</h3>
         <p>
           ¿Buscas masajes relajantes, faciales de limpieza profunda, extensión de pestañas, manicura, pedicura spa o cambio de look en Ciudad Juárez? Visita nuestro estudio de belleza y bienestar.
         </p>
+        <div class="partner-banner-actions">
+          <a href="https://marquezstudio.github.io/meraki/" target="_blank" rel="noopener noreferrer" class="btn btn-meraki">
+            Visitar Meraki Studio ➔
+          </a>
+        </div>
       </div>
-      <a href="https://josuepm.github.io/meraki/" target="_blank" rel="noopener noreferrer" class="btn btn-meraki">
-        Visitar Meraki Studio ➔
-      </a>
     </div>
   </div>
 </section>
@@ -1098,6 +1309,9 @@ a {
 <section id="afiliacion" class="affiliation-section">
   <div class="container">
     <div class="affiliation-box">
+      <div class="affiliation-media">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5PQT2Bv8bVu6Z4h_9hV1HkuIOCF948JnZq0E4W470AUaFk5mlBzIWW8M&s=10" alt="Afíliate a SEYTÚ y Omnilife" loading="lazy">
+      </div>
       <span class="section-kicker">Oportunidad de Negocio & Descuentos</span>
       <h2>Afíliate a SEYTÚ & Omnilife</h2>
       <p>
@@ -1158,7 +1372,7 @@ a {
               <span class="visit-icon">📞</span>
               <div>
                 <strong>Teléfono Directo:</strong><br>
-                <a href="tel:6562501282">656 250 1282</a>
+                <a href="tel:6568204699">656 820 4699</a>
               </div>
             </li>
             <li>
@@ -1187,8 +1401,8 @@ a {
         </div>
 
         <div class="visit-actions">
-          <a href="tel:6562501282" class="btn btn-call">Llamar: 656 250 1282</a>
-          <a href="https://wa.me/526562501282?text=Hola%2C%20quiero%20hacer%20un%20pedido%20de%20productos%20SEYT%C3%9A." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Enviar WhatsApp</a>
+          <a href="tel:6568204699" class="btn btn-call">Llamar: 656 820 4699</a>
+          <a href="https://wa.me/526568204699?text=Hola%2C%20quiero%20hacer%20un%20pedido%20de%20productos%20SEYT%C3%9A." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Enviar WhatsApp</a>
         </div>
       </div>
     </div>
@@ -1208,18 +1422,18 @@ a {
     <ul>
       <li><a href="#inicio">Inicio</a></li>
       <li><a href="#catalogo-seytu">Catálogo SEYTÚ</a></li>
-      <li><a href="https://josuepm.github.io/depositoblu/" target="_blank" rel="noopener noreferrer">Depósito Blu (Nutrición Omnilife)</a></li>
+      <li><a href="https://marquezstudio.github.io/depositoblu/" target="_blank" rel="noopener noreferrer">Depósito Blu (Nutrición Omnilife)</a></li>
       <li><a href="#afiliacion">Oportunidad de Afiliación</a></li>
       <li><a href="#programas-digitales">Academia & Cursos</a></li>
-      <li><a href="https://josuepm.github.io/meraki/" target="_blank" rel="noopener noreferrer">Meraki Studio (Salón & Spa)</a></li>
+      <li><a href="https://marquezstudio.github.io/meraki/" target="_blank" rel="noopener noreferrer">Meraki Studio (Salón & Spa)</a></li>
       <li><a href="#contacto">Contacto Directo</a></li>
     </ul>
   </div>
   <div class="footer-col">
     <h4>Contacto y Registros</h4>
     <ul>
-      <li><a href="tel:6562501282">Tel: 656 250 1282</a></li>
-      <li><a href="https://wa.me/526562501282" target="_blank" rel="noopener noreferrer">Atención por WhatsApp</a></li>
+      <li><a href="tel:6568204699">Tel: 656 820 4699</a></li>
+      <li><a href="https://wa.me/526568204699" target="_blank" rel="noopener noreferrer">Atención por WhatsApp</a></li>
       <li><a href="https://portal.omnilife.com/registro-cliente?distributor_code=007475MHR&country_code=MEX&lang=es" target="_blank" rel="noopener noreferrer">Registro Cliente Admirable</a></li>
       <li><a href="https://portal.omnilife.com/registro?distributor_code=007475MHR&country_code=MEX&lang=es" target="_blank" rel="noopener noreferrer">Registro Empresario</a></li>
     </ul>
@@ -1237,7 +1451,7 @@ a {
 <script>
 (function () {
 const seytuBuyUrl = "https://portal.omnilife.com/registro-cliente?distributor_code=007475MHR&country_code=MEX&lang=es";
-const whatsappBase = "https://wa.me/526562501282?text=";
+const whatsappBase = "https://wa.me/526568204699?text=";
 
 const seytuProducts = [
 { name: "Acondicionador con Extractos Herbales de Origen Natural", img: "seytu/Acondicionador con Extractos Herbales de Origen Natural.png", cat: "Cuidado Capilar", desc: "Hidrata, suaviza y da brillo natural al cabello con extractos botánicos." },
